@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Split an image into perfectly sized carousel panels and download them as a ZIP."
+    />
+    <meta name="theme-color" content="#f6f5f2" />
+    <title>Panel — carousel image splitter</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Panel home">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>panel<span class="brand-period">.</span></span>
+        </a>
+        <span class="privacy-note"><span class="privacy-dot"></span> Your images stay on your device</span>
+      </header>
+
+      <main>
+        <section class="intro">
+          <p class="eyebrow">CAROUSEL IMAGE SPLITTER</p>
+          <h1>One image.<br /><span>Every slide in place.</span></h1>
+          <p class="intro-copy">
+            Turn a wide image into a seamless carousel. Choose how to split it,
+            check every panel size, and download them together.
+          </p>
+        </section>
+
+        <section class="workspace" aria-label="Image splitter">
+          <div class="controls">
+            <div class="section-heading">
+              <span class="step-number">01</span>
+              <div>
+                <h2>Your image</h2>
+                <p>Start with a JPG, PNG, or WebP image.</p>
+              </div>
+            </div>
+
+            <button class="upload-area" id="upload-area" type="button" aria-label="Choose an image">
+              <span class="upload-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14.5v4A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-4" />
+                </svg>
+              </span>
+              <span class="upload-title" id="upload-title">Drop your image here</span>
+              <span class="upload-hint" id="upload-hint">or <span class="browse-link">browse files</span></span>
+            </button>
+            <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+
+            <div class="image-details" id="image-details" hidden>
+              <div class="file-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="3" width="16" height="18" rx="2" />
+                  <circle cx="9" cy="9" r="1.5" />
+                  <path d="m20 15-4-4L7 20" />
+                </svg>
+              </div>
+              <div class="file-info">
+                <span class="file-name" id="file-name"></span>
+                <span class="file-dimensions" id="file-dimensions"></span>
+              </div>
+              <button class="text-button" id="remove-image" type="button" aria-label="Remove image">Remove</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="section-heading split-heading">
+              <span class="step-number">02</span>
+              <div>
+                <h2>Make your panels</h2>
+                <p>Pick a shortcut or set your own split.</p>
+              </div>
+            </div>
+
+            <label class="pieces-label" for="layout-mode">Quick layout</label>
+            <select class="preset-select" id="layout-mode">
+              <option value="custom">Custom split</option>
+              <option value="carousel" selected>Instagram carousel panorama</option>
+              <option value="profile-grid">Instagram profile grid</option>
+            </select>
+            <p class="layout-description" id="layout-description">
+              Create a continuous panorama. Instagram supports up to 20 slides in-app; some schedulers limit carousels to 10.
+            </p>
+
+            <fieldset class="format-field" id="carousel-formats">
+              <legend>Instagram slide shape</legend>
+              <div class="format-options">
+                <label class="format-option selected" data-format-label="portrait">
+                  <input type="radio" name="slide-format" value="portrait" checked />
+                  <span>Portrait</span>
+                  <small>4:5 · 1080 × 1350</small>
+                </label>
+                <label class="format-option" data-format-label="tall">
+                  <input type="radio" name="slide-format" value="tall" />
+                  <span>Tall</span>
+                  <small>3:4 · 1080 × 1440</small>
+                </label>
+                <label class="format-option" data-format-label="square">
+                  <input type="radio" name="slide-format" value="square" />
+                  <span>Square</span>
+                  <small>1:1 · 1080 × 1080</small>
+                </label>
+                <label class="format-option" data-format-label="landscape">
+                  <input type="radio" name="slide-format" value="landscape" />
+                  <span>Landscape</span>
+                  <small>1.91:1 · 1080 × 566</small>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="grid-settings" id="grid-settings" hidden>
+              <legend>Profile layout</legend>
+              <select class="preset-select" id="grid-rows">
+                <option value="1">3 × 1 · 3 posts</option>
+                <option value="2">3 × 2 · 6 posts</option>
+                <option value="3">3 × 3 · 9 posts</option>
+                <option value="4">3 × 4 · 12 posts</option>
+              </select>
+              <p class="grid-order-note">Tiles are numbered in the order to post them.</p>
+            </fieldset>
+
+            <div class="fit-control" id="fit-control" hidden>
+              <label class="pieces-label" for="fit-mode">Image fitting</label>
+              <select class="preset-select" id="fit-mode">
+                <option value="cover">Fill slides · crop edges</option>
+                <option value="contain">Fit whole image · white edges</option>
+              </select>
+              <p class="fit-description" id="fit-description"></p>
+            </div>
+
+            <fieldset class="direction-field" id="direction-field" hidden>
+              <legend>Split direction</legend>
+              <div class="direction-options">
+                <label class="direction-option selected" data-direction-label="vertical">
+                  <input type="radio" name="direction" value="vertical" checked />
+                  <span class="direction-icon vertical-icon" aria-hidden="true"><i></i><i></i></span>
+                  <span>Vertical strips</span>
+                </label>
+                <label class="direction-option" data-direction-label="horizontal">
+                  <input type="radio" name="direction" value="horizontal" />
+                  <span class="direction-icon horizontal-icon" aria-hidden="true"><i></i><i></i></span>
+                  <span>Horizontal strips</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <label class="pieces-label" for="pieces-input">
+              <span id="pieces-label">Number of slides</span>
+              <span class="pieces-note" id="pieces-note">2–20 slides</span>
+            </label>
+            <div class="number-control">
+              <button id="decrement" type="button" aria-label="Remove one slide">−</button>
+              <input id="pieces-input" type="number" min="2" max="20" value="3" inputmode="numeric" />
+              <button id="increment" type="button" aria-label="Add one slide">+</button>
+            </div>
+
+            <p class="error-message" id="error-message" role="alert" hidden></p>
+            <button class="download-button" id="download-button" type="button" disabled>
+              <span class="button-label">Split &amp; download carousel ZIP</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 4v11m0 0 4-4m-4 4-4-4M5 17v2a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2" />
+              </svg>
+            </button>
+            <p class="format-note">Panels are exported as full-resolution PNGs.</p>
+          </div>
+
+          <div class="preview-panel">
+            <div class="preview-header">
+              <div>
+                <span class="preview-kicker">LIVE PREVIEW</span>
+                <h2 id="preview-title">Instagram carousel · portrait</h2>
+              </div>
+              <span class="piece-count" id="piece-count">3 slides</span>
+            </div>
+
+            <div class="preview-stage" id="preview-stage">
+              <div class="empty-state" id="empty-state">
+                <div class="empty-art" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <p>Your image preview will appear here</p>
+                <span>Upload an image to see the exact split</span>
+              </div>
+              <canvas id="preview-canvas" aria-label="Preview showing where the image will be split" hidden></canvas>
+            </div>
+
+            <div class="preview-footer">
+              <span class="preview-legend"><i></i> Split lines</span>
+              <span id="source-size">Waiting for image</span>
+            </div>
+
+            <div class="panel-list-wrap">
+              <div class="panel-list-header">
+                <h3>Panel dimensions</h3>
+                <span id="panel-order-hint">Each file, in order</span>
+              </div>
+              <div class="panel-list" id="panel-list">
+                <div class="panel-empty">Dimensions appear after you add an image.</div>
+              </div>
+            </div>
+
+            <p class="rounding-note" id="rounding-note" hidden>
+              Panel sizes can differ by 1 px to make sure every part of your image is included.
+            </p>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <span>Made for seamless swipes.</span>
+          <span>Nothing is uploaded. Everything happens in your browser.</span>
+        </footer>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
